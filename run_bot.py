@@ -1,17 +1,19 @@
 import telebot 
 from parse_weather import parse
 from telebot import types
-
+from parse_cities import get_cities
 
 
 bot = telebot.TeleBot('8536821209:AAGqnAJBnSoTa4RTG3GPo87XyQBZyKUFGXs')
 
-cities = {
-    'москва':[55.75581741, 37.61764526],
-    'волгоград':[48.707068, 44.516979],
-    'санкт-петербург':[59.93867493, 30.31449318],
-    'воронеж':[51.66078186, 39.20029449]
-}
+# cities = {
+#     'москва':[55.75581741, 37.61764526],
+#     'волгоград':[48.707068, 44.516979],
+#     'санкт-петербург':[59.93867493, 30.31449318],
+#     'воронеж':[51.66078186, 39.20029449]
+# }
+
+cities = get_cities()
 
 @bot.message_handler(commands=['start'])  
 def send_welcome(message):  
