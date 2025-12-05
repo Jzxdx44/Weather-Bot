@@ -30,10 +30,13 @@ def parse(lat, lon):
     
     plt.figure(figsize=(4, 3))
     plt.xlabel('час')
+    plt.legend()
     plt.ylabel('темп.')
-    plt.plot(hours[:24],temps[:24], color='green')
+    plt.plot(hours[:24],temps[:24], color='green',linewidth=3)
     plt.xticks(rotation=90)
     plt.savefig('weather.jpg')
+
+
 
     # plt.figure(figsize=(4, 3))
     # plt.bar(hours[:24], temps[:24])
